@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="فهم رجال">
-<link rel="manifest" href="manifest.json?v=25">
+<link rel="manifest" href="manifest.json?v=26">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23047857'/%3E%3Cline x1='48' y1='32' x2='32' y2='20' stroke='%23fde047' stroke-width='3'/%3E%3Cline x1='48' y1='32' x2='32' y2='44' stroke='%23fde047' stroke-width='3'/%3E%3Cline x1='32' y1='20' x2='16' y2='15' stroke='%23d1fae5' stroke-width='2.6'/%3E%3Cline x1='32' y1='20' x2='16' y2='32' stroke='%23d1fae5' stroke-width='2.6'/%3E%3Cline x1='32' y1='44' x2='16' y2='32' stroke='%23d1fae5' stroke-width='2.6'/%3E%3Cline x1='32' y1='44' x2='16' y2='49' stroke='%23d1fae5' stroke-width='2.6'/%3E%3Ccircle cx='48' cy='32' r='6' fill='%23f59e0b' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='32' cy='20' r='5' fill='%23fef3c7' stroke='%23f59e0b' stroke-width='1.8'/%3E%3Ccircle cx='32' cy='44' r='5' fill='%23fef3c7' stroke='%23f59e0b' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='15' r='4.3' fill='%23fff'/%3E%3Ccircle cx='16' cy='32' r='4.3' fill='%23fff'/%3E%3Ccircle cx='16' cy='49' r='4.3' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>فهم رجال</title>
@@ -124,6 +124,9 @@ body {
 .m167-btn.reset-focus-btn { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
 .m167-btn.info-open { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
 .m167-btn.info-open:hover { background: #bae6fd; }
+.m167-btn.ego-open { background: #f0fdfa; border-color: #0d9488; color: #115e59; }
+.m167-btn.ego-open:hover { background: #ccfbf1; }
+.m167-btn.ego-open.active { background: #0d9488; border-color: #0f766e; color: #ffffff; }
 .m167-btn.png-btn { background: #ecfeff; border-color: #0891b2; color: #155e75; }
 .m167-btn.png-btn:hover { background: #cffafe; }
 .m167-btn.png-btn.done { background: #059669; border-color: #059669; color: #ffffff; }
@@ -1433,6 +1436,7 @@ body {
         <button type="button" class="m167-btn star-btn" id="m167-bstar" style="display:none" title="نشانه‌گذاری این سند برای مرور بیشتر (کلید B)">☆ نشانه‌گذاری</button>
         <button type="button" class="m167-btn mem-btn" id="m167-bmem" style="display:none" title="ثبت این سند به عنوان حفظ‌شده برای مرور دوره‌ای (کلید M)">✓ حفظ کردم</button>
         <button type="button" class="m167-btn info-open" id="m167-binfo" style="display:none" title="نمایش خلاصهٔ رجالی، آمار وسائل و مشایخ/راویان مستقیم">ℹ خلاصهٔ رجالی</button>
+        <button type="button" class="m167-btn ego-open" id="m167-bego" style="display:none" title="جابه‌جایی بین تمام اسناد این راوی و فقط مشایخ و شاگردان او (نیمهٔ چپ کادر راوی = مشایخ و شاگردان | نیمهٔ راست = تمام اسناد)">👥 مشایخ و شاگردان</button>
         <button type="button" class="m167-btn settings-open" id="m167-bcolor" style="display:none">🎨 رنگ این راوی</button>
       </div>
       <div class="m167-zgrp">
@@ -1611,6 +1615,7 @@ body {
   var activeSet = null;
   var activeSingleId = null;
   var activeNarrName = null;
+  var activeEgoNarr = null;
   var lastBannerLabel = '';
   var lastPingedName = null;
   var compactFocus = true;
@@ -3052,6 +3057,7 @@ body {
   var clrBtn = document.getElementById('m167-clr');
   var bColorBtn = document.getElementById('m167-bcolor');
   var bInfoBtn = document.getElementById('m167-binfo');
+  var bEgoBtn = document.getElementById('m167-bego');
   var niModal = document.getElementById('m167-ni-modal');
   var niNameEl = document.getElementById('ni-name');
   var niTabEl = document.getElementById('ni-tab');
@@ -3098,10 +3104,10 @@ body {
   function syncInfoBtn() {
     var target = (lastPingedName && NARR_BY_NAME[lastPingedName]) ? lastPingedName : (activeNarrName && NARR_BY_NAME[activeNarrName] ? activeNarrName : null);
     if (target) {
-      bInfoBtn.style.display = 'inline-block';
+      bInfoBtn.style.display = 'inline-block'; if (bEgoBtn) { bEgoBtn.style.display = 'inline-block'; bEgoBtn.classList.remove('active'); bEgoBtn.textContent = '👥 مشایخ و شاگردان'; }
       bInfoBtn.textContent = (activeNarrName === target) ? 'ℹ خلاصهٔ رجالی' : ('ℹ ' + target.split(' ').slice(0, 3).join(' '));
     } else {
-      bInfoBtn.style.display = 'none';
+      bInfoBtn.style.display = 'none'; if (bEgoBtn) { bEgoBtn.style.display = 'none'; bEgoBtn.classList.remove('active'); }
     }
   }
 
@@ -3538,6 +3544,16 @@ body {
     niModal.classList.remove('show');
   }
 
+  if (bEgoBtn) {
+    bEgoBtn.onclick = function() {
+      if (activeEgoNarr && NARR_BY_NAME[activeEgoNarr]) {
+        focusNarrator(NARR_BY_NAME[activeEgoNarr], false);
+      } else {
+        var tNm = activeNarrName || lastPingedName;
+        if (tNm && NARR_BY_NAME[tNm]) focusNarratorEgo(tNm, false);
+      }
+    };
+  }
   bInfoBtn.onclick = function() {
     var target = (lastPingedName && NARR_BY_NAME[lastPingedName]) ? lastPingedName : (activeNarrName && NARR_BY_NAME[activeNarrName] ? activeNarrName : null);
     if (target) openNarratorInfo(target, false);
@@ -3752,8 +3768,30 @@ body {
     return true;
   }
 
+  function focusNarratorEgo(nm, closeDrawer) {
+    var r = NARR_BY_NAME[nm];
+    if (!r) return;
+    activeEgoNarr = r.n;
+    activeNarrName = r.n;
+    activeSingleId = null;
+    activeSet = new Set(r.cids);
+    lastPingedName = null;
+    indivSel.value = r.n;
+    indivQ.value = r.n;
+    syncIndivSlotPreviews();
+    var rel = NARR_REL[r.n] || { teachers: {}, students: {} };
+    var tCnt = Object.keys(rel.teachers || {}).length;
+    var sCnt = Object.keys(rel.students || {}).length;
+    var txt = '👥 مشایخ و شاگردان ' + r.n + ' (طبقه ' + toFa(r.t) + ') — ' + toFa(tCnt) + ' شیخ و ' + toFa(sCnt) + ' شاگرد';
+    updateVisuals(txt, null, null);
+    if (closeDrawer && npVisible) closeAllDrawers(null);
+    highlightDrawerSelection();
+    showToast('👥 مشایخ و شاگردان ' + r.n + ' (راستِ کادر: تمام اسناد | چپِ کادر: مشایخ و شاگردان)');
+  }
+
   function focusNarrator(r, closeDrawer) {
     if (!r) return;
+    activeEgoNarr = null;
     activeNarrName = r.n;
     activeSingleId = (r.cids.length === 1) ? r.cids[0] : null;
     activeSet = new Set(r.cids);
@@ -4750,7 +4788,10 @@ body {
       });
     });
     svgEl.querySelectorAll('.narr-node, .imam-node').forEach(function(el) {
-      el.addEventListener('click', function() {
+      if (el.classList.contains('narr-node') && !el.getAttribute('title')) {
+        el.setAttribute('title', 'کلیک روی نیمهٔ راست: تمام اسناد | کلیک روی نیمهٔ چپ: فقط مشایخ و شاگردان');
+      }
+      el.addEventListener('click', function(e) {
         var nm = el.getAttribute('data-name') || '';
         // In Practice/Quiz mode, tapping a masked narrator box reveals its hidden info!
         if (el.classList.contains('narr-node') && ((quizHideNames && !quizRevNames[nm]) || (quizHideStatus && !quizRevStatus[nm]))) {
@@ -4759,10 +4800,22 @@ body {
           applyQuizAll();
           return;
         }
+        // Split-half click on narrator boxes: Left half = Sheikhs & Students, Right half = All chains
+        if (el.classList.contains('narr-node') && NARR_BY_NAME[nm] && e && typeof e.clientX === 'number') {
+          var boxRect = el.getBoundingClientRect();
+          var isLeftHalf = (boxRect.width > 0) && (e.clientX < boxRect.left + boxRect.width / 2);
+          if (isLeftHalf) {
+            if (activeEgoNarr === nm) { clearFocus(); return; }
+            focusNarratorEgo(nm, false);
+            return;
+          }
+        }
         var raw = (el.getAttribute('data-cids') || '').split(',').filter(Boolean);
+        if (!raw.length && NARR_BY_NAME[nm]) raw = NARR_BY_NAME[nm].cids.slice();
         var key = raw.slice().sort().join(',');
         var curKey = activeSet ? Array.from(activeSet).sort().join(',') : '';
-        if (activeSingleId === null && curKey === key) { clearFocus(); return; }
+        if (!activeEgoNarr && activeSingleId === null && curKey === key) { clearFocus(); return; }
+        activeEgoNarr = null;
         activeNarrName = NARR_BY_NAME[nm] ? nm : null;
         lastPingedName = null;
         if (activeNarrName) { indivSel.value = activeNarrName; indivQ.value = activeNarrName; syncIndivSlotPreviews(); }
@@ -4782,6 +4835,44 @@ body {
     var secIds = new Set(secList.map(function(c) { return c.id; }));
     var effectiveSet = (activeSet !== null) ? activeSet : ((curSec === 'all' || (curSec === 'star' && secIds.size === 0)) ? null : secIds);
     var offCls = hideOthers ? 'mk-off-hide' : 'mk-off-dim';
+
+    if (activeEgoNarr && NARR_BY_NAME[activeEgoNarr]) {
+      var egoR = NARR_BY_NAME[activeEgoNarr];
+      var egoRel = NARR_REL[egoR.n] || { teachers: {}, students: {} };
+      var egoMarkup = buildNarratorEgoSvgMarkup(egoR, egoRel);
+      isCompactShown = true;
+      focusHost.innerHTML = egoMarkup;
+      focusSvg = focusHost.querySelector('svg.ni-ego-svg');
+      if (focusSvg) {
+        focusSvg.classList.add('focus-svg');
+        var vb = (focusSvg.getAttribute('viewBox') || '0 0 736 420').split(/\s+/);
+        focusW = parseFloat(vb[2]) || 736;
+        focusH = parseFloat(vb[3]) || 420;
+        svg.style.display = 'none';
+        focusHost.style.display = 'block';
+        applyOverridesToContainer(focusSvg);
+        applyQuizToSvg(focusSvg);
+        bindSvgInteractions(focusSvg);
+      }
+      modeBtn.style.display = 'none';
+      clrBtn.style.display = 'inline-block';
+      if (bEgoBtn) {
+        bEgoBtn.style.display = 'inline-block';
+        bEgoBtn.classList.add('active');
+        bEgoBtn.textContent = '📄 نمایش تمام اسناد';
+      }
+      if (bInfoBtn) bInfoBtn.style.display = 'inline-block'; if (bEgoBtn) { bEgoBtn.style.display = 'inline-block'; bEgoBtn.classList.remove('active'); bEgoBtn.textContent = '👥 مشایخ و شاگردان'; }
+      if (bColorBtn) bColorBtn.style.display = 'inline-block';
+      syncStarActionBtns(); syncMemActionBtns();
+      if (labelText) {
+        lastBannerLabel = labelText;
+        renderBannerContent(labelText);
+        banner.classList.add('show');
+      }
+      updateStudyLabel();
+      fitExactFrame();
+      return;
+    }
 
     var compactSource = (activeSet !== null && activeSet.size > 0) ? activeSet : ((curSec === 'star' && secIds.size > 0) ? secIds : null);
     var wantCompact = compactFocus && (compactSource !== null) && (compactSource.size > 0);
@@ -4849,6 +4940,7 @@ body {
   }
 
   function clearFocus() {
+    activeEgoNarr = null;
     activeSet = null;
     activeSingleId = null;
     activeNarrName = null;
@@ -4861,6 +4953,7 @@ body {
   function selectSingle(cid) {
     var c = BY_ID[cid];
     if (!c) return;
+    activeEgoNarr = null;
     activeSingleId = cid;
     activeNarrName = null;
     lastPingedName = null;
@@ -4899,6 +4992,7 @@ body {
   function toggleStripChain(cid) {
     var c = BY_ID[cid];
     if (!c) return;
+    activeEgoNarr = null;
     if (activeSet === null) {
       activeSet = new Set([cid]);
       activeSingleId = cid;
@@ -4995,6 +5089,7 @@ body {
   }
 
   function selectStripRange(cidA, cidB) {
+    activeEgoNarr = null;
     var list = getSecChains();
     var idxA = -1, idxB = -1;
     for (var i = 0; i < list.length; i++) {
@@ -5050,6 +5145,7 @@ body {
   function setStripChainState(cid, turnOn) {
     var c = BY_ID[cid];
     if (!c) return;
+    activeEgoNarr = null;
     if (turnOn) {
       if (activeSet === null) {
         activeSet = new Set([cid]);
