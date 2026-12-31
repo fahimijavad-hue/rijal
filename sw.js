@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rijal-167-asnad-v21';
+const CACHE_NAME = 'fahm-rijal-v23';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -34,7 +34,7 @@ self.addEventListener('fetch', function(event) {
   var url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (event.request.mode === 'navigate' || event.request.destination === 'document') {
+  if (event.request.mode === 'navigate' || event.request.destination === 'document' || url.pathname.endsWith('manifest.json')) {
     event.respondWith(
       fetch(event.request).then(function(resp) {
         if (resp && resp.status === 200) {

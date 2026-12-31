@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="فهم رجال">
-<link rel="manifest" href="manifest.json?v=22">
+<link rel="manifest" href="manifest.json?v=24">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23047857'/%3E%3Cline x1='48' y1='32' x2='32' y2='20' stroke='%23fde047' stroke-width='3'/%3E%3Cline x1='48' y1='32' x2='32' y2='44' stroke='%23fde047' stroke-width='3'/%3E%3Cline x1='32' y1='20' x2='16' y2='15' stroke='%23d1fae5' stroke-width='2.6'/%3E%3Cline x1='32' y1='20' x2='16' y2='32' stroke='%23d1fae5' stroke-width='2.6'/%3E%3Cline x1='32' y1='44' x2='16' y2='32' stroke='%23d1fae5' stroke-width='2.6'/%3E%3Cline x1='32' y1='44' x2='16' y2='49' stroke='%23d1fae5' stroke-width='2.6'/%3E%3Ccircle cx='48' cy='32' r='6' fill='%23f59e0b' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='32' cy='20' r='5' fill='%23fef3c7' stroke='%23f59e0b' stroke-width='1.8'/%3E%3Ccircle cx='32' cy='44' r='5' fill='%23fef3c7' stroke='%23f59e0b' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='15' r='4.3' fill='%23fff'/%3E%3Ccircle cx='16' cy='32' r='4.3' fill='%23fff'/%3E%3Ccircle cx='16' cy='49' r='4.3' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>فهم رجال</title>
@@ -144,6 +144,33 @@ body {
   box-shadow: 0 2px 8px rgba(4, 120, 87, 0.28);
 }
 .m167-btn.install-btn.ready:hover { background: #065f46; }
+.m167-btn.sec-mem { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+.m167-btn.sec-mem:hover { background: #d1fae5; }
+.m167-btn.sec-mem.active { background: #059669; border-color: #047857; color: #ffffff; }
+.m167-btn.mem-btn { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+.m167-btn.mem-btn:hover { background: #d1fae5; }
+.m167-btn.mem-btn.on { background: #059669; border-color: #047857; color: #ffffff; }
+.m167-btn.update-btn { background: #f0f9ff; border-color: #38bdf8; color: #0369a1; }
+.m167-btn.update-btn:hover { background: #e0f2fe; }
+@keyframes spin360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.m167-btn.update-btn.spinning svg { animation: spin360 0.8s linear infinite; }
+.m167-cbtn.is-mem {
+  background: #ecfdf5;
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.5);
+}
+.m167-cbtn.is-mem::before {
+  content: '✓';
+  font-size: 8.5px;
+  color: #059669;
+  margin-left: 2px;
+  font-weight: 900;
+}
+.m167-cbtn.on.is-mem::before { color: #a7f3d0; }
+.m167-mem-empty {
+  width: 100%; font-size: 11px; font-weight: 700; color: #065f46;
+  background: #ecfdf5; border: 1px dashed #10b981; border-radius: 8px;
+  padding: 5px 9px; text-align: center;
+}
 .inst-step-box {
   background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
   padding: 9px 11px; font-size: 11.4px; color: #1e293b; line-height: 1.85;
@@ -733,22 +760,29 @@ body {
 .m167-cbtn.on[data-sec="k2"] { background: var(--e-k2) !important; }
 .m167-cbtn.on[data-sec="f"]  { background: var(--e-f)  !important; }
 .m167-cbtn.on[data-sec="t"]  { background: var(--e-t)  !important; }
-.m167-strip.hover-paint-on {
-  background: #f0fdf4;
-  border: 1.5px dashed #10b981;
+.m167-strip.range-mode-on {
+  background: #fffbeb;
+  border: 1.5px dashed #f59e0b;
   border-radius: 9px;
   padding: 5px 6px;
 }
-.m167-strip.hover-paint-on .m167-cbtn {
-  cursor: crosshair;
+.m167-strip.range-mode-on .m167-cbtn {
+  cursor: pointer;
+}
+.m167-cbtn.range-start {
+  outline: 2.5px solid #f59e0b !important;
+  outline-offset: 1px;
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
 }
 .m167-strip.is-sweeping {
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
 }
-.m167-btn.hover-mode-btn { background: #f0fdf4; border-color: #10b981; color: #065f46; }
-.m167-btn.hover-mode-btn.active { background: #059669; border-color: #047857; color: #ffffff; }
+.m167-btn.range-mode-btn { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+.m167-btn.range-mode-btn.active { background: #d97706; border-color: #b45309; color: #ffffff; }
 
 /* ===== CREAM BANNER (100% FULL WIDTH, CONTINUOUS HORIZONTAL, TAPPABLE NAMES) ===== */
 .m167-banner {
@@ -1052,6 +1086,7 @@ body {
       <span class="study-cur-lbl" id="st-cur-lbl">همه (۱۲۸ سند)</span>
       <button type="button" class="m167-btn" id="st-next" title="سند بعدی (کلید جهت‌نمای چپ ←)">◀</button>
       <button type="button" class="m167-btn star-btn" id="st-star" style="display:none" title="نشانه‌گذاری این سند برای مرور (کلید B)">☆</button>
+      <button type="button" class="m167-btn mem-btn" id="st-mem" style="display:none" title="ثبت این سند به عنوان حفظ‌شده (کلید M)">✓</button>
     </div>
     <div class="m167-grp">
       <button type="button" class="m167-btn quiz-open" id="st-quiz-btn">🧠 تمرین</button>
@@ -1076,8 +1111,10 @@ body {
         <button type="button" class="m167-btn sec-f"  data-sec="f">فقیه (۲۶)</button>
         <button type="button" class="m167-btn sec-t"  data-sec="t">تهذیب (۲۴)</button>
         <button type="button" class="m167-btn sec-star" id="m167-sec-star" data-sec="star" title="نمایش فقط اسناد نشانه‌گذاری‌شده برای مرور">★ نشانه‌دار (۰)</button>
+        <button type="button" class="m167-btn sec-mem" id="m167-sec-mem" data-sec="mem" title="نمایش اسناد حفظ‌شده برای مرور دوره‌ای">✓ حفظ‌شده (۰)</button>
       </div>
       <div class="m167-grp">
+        <button type="button" class="m167-btn ico-btn update-btn" id="m167-update-btn" title="بررسی و دریافت آخرین نسخهٔ برنامه (آپدیت)" aria-label="آپدیت برنامه"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button>
         <button type="button" class="m167-btn install-btn" id="m167-install-btn" title="نصب فهم رجال به عنوان برنامهٔ مستقل و آفلاین روی گوشی، تبلت یا لپ‌تاپ">📲 نصب</button>
         <button type="button" class="m167-btn quiz-open" id="m167-qz-btn">🧠 تمرین ▾</button>
         <button type="button" class="m167-btn settings-open" id="m167-cp-btn">⚙ تنظیمات ▾</button>
@@ -1092,7 +1129,7 @@ body {
         <select class="m167-sel" id="m167-sel"><option value="">— انتخاب سند —</option></select>
         <button type="button" class="m167-btn" id="m167-next" title="سند بعدی (کلید جهت‌نمای چپ ←)">بعدی ◀</button>
         <button type="button" class="m167-btn" id="m167-toggle-strip">شماره‌ها ▾</button>
-        <button type="button" class="m167-btn hover-mode-btn" id="m167-hover-toggle" title="با فعال‌کردن این گزینه، فقط با عبور موس روی شماره‌های اسناد (بدون کلیک) روشن و خاموش می‌شوند — کلید H">✨ بدون کلیک</button>
+        <button type="button" class="m167-btn range-mode-btn" id="m167-range-toggle" title="انتخاب ابتدا و انتهای یک بازه از شماره‌ها با دو کلیک (یا Shift+کلیک در حالت عادی) — کلید H">↔ انتخاب بازه</button>
       </div>
       <div class="m167-grp">
         <div class="m167-search-wrap">
@@ -1385,6 +1422,7 @@ body {
         <button type="button" class="m167-btn" id="m167-mode" style="display:none">بقیه: کم‌رنگ (شبح)</button>
         <button type="button" class="m167-btn reset-focus-btn" id="m167-clr" style="display:none">↺ نمایش کل</button>
         <button type="button" class="m167-btn star-btn" id="m167-bstar" style="display:none" title="نشانه‌گذاری این سند برای مرور بیشتر (کلید B)">☆ نشانه‌گذاری</button>
+        <button type="button" class="m167-btn mem-btn" id="m167-bmem" style="display:none" title="ثبت این سند به عنوان حفظ‌شده برای مرور دوره‌ای (کلید M)">✓ حفظ کردم</button>
         <button type="button" class="m167-btn info-open" id="m167-binfo" style="display:none" title="نمایش خلاصهٔ رجالی، آمار وسائل و مشایخ/راویان مستقیم">ℹ خلاصهٔ رجالی</button>
         <button type="button" class="m167-btn settings-open" id="m167-bcolor" style="display:none">🎨 رنگ این راوی</button>
       </div>
@@ -1488,7 +1526,8 @@ body {
           <div class="kb-item"><span>حالت تمرین (خودآزمایی)</span><span class="kb-keys"><kbd class="kb-key">Q</kbd></span></div>
           <div class="kb-item"><span>حالت مطالعه (جمع‌کردن پنل بالا)</span><span class="kb-keys"><kbd class="kb-key">S</kbd></span></div>
           <div class="kb-item"><span>نشانه‌گذاری / ستاره‌دار کردن سند</span><span class="kb-keys"><kbd class="kb-key">B</kbd></span></div>
-          <div class="kb-item"><span>روشن/خاموش کردن انتخاب بدون کلیک شماره‌ها</span><span class="kb-keys"><kbd class="kb-key">H</kbd></span></div>
+          <div class="kb-item"><span>ثبت / برداشتن سند به عنوان حفظ‌شده</span><span class="kb-keys"><kbd class="kb-key">M</kbd></span></div>
+          <div class="kb-item"><span>انتخاب بازهٔ اسناد با دو کلیک (یا Shift+کلیک)</span><span class="kb-keys"><kbd class="kb-key">H</kbd></span></div>
           <div class="kb-item"><span>ذخیرهٔ عکس باکیفیت (PNG)</span><span class="kb-keys"><kbd class="kb-key">P</kbd></span></div>
           <div class="kb-item"><span>جستجوی سریع راوی</span><span class="kb-keys"><kbd class="kb-key">/</kbd></span></div>
           <div class="kb-item"><span>نمایش کل / بستن پنجره‌ها</span><span class="kb-keys"><kbd class="kb-key">R</kbd><kbd class="kb-key">Esc</kbd></span></div>
@@ -1713,6 +1752,7 @@ body {
   var narrOverrides = {};
   var statusOverrides = {};
   var starredChains = {};
+  var memChains = {};
   var CAT_DEFAULT_SUB = {
     ijma: 'امامی ثقه، اصحاب اجماع',
     jalil: 'امامی ثقه جلیل',
@@ -1740,6 +1780,15 @@ body {
       }
       starredChains = loadedStars;
     }
+    if (parsed.memChains) {
+      var loadedMem = {};
+      if (Array.isArray(parsed.memChains)) {
+        parsed.memChains.forEach(function(id) { if (BY_ID[id]) loadedMem[id] = true; });
+      } else if (typeof parsed.memChains === 'object') {
+        Object.keys(parsed.memChains).forEach(function(id) { if (parsed.memChains[id] && BY_ID[id]) loadedMem[id] = true; });
+      }
+      memChains = loadedMem;
+    }
     if (parsed.npSortMode && ['wathaqah', 'alpha', 'cnt'].indexOf(parsed.npSortMode) !== -1) npSortMode = parsed.npSortMode;
     if (typeof parsed.compactFocus === 'boolean') compactFocus = parsed.compactFocus;
   }
@@ -1763,6 +1812,7 @@ body {
       narrOverrides: narrOverrides,
       statusOverrides: statusOverrides,
       starredChains: Object.keys(starredChains).filter(function(id) { return !!starredChains[id] && !!BY_ID[id]; }),
+      memChains: Object.keys(memChains).filter(function(id) { return !!memChains[id] && !!BY_ID[id]; }),
       npSortMode: npSortMode,
       compactFocus: compactFocus
     };
@@ -1861,7 +1911,7 @@ body {
       loadStoredObj(parsed);
       syncCompactBtn();
       syncSortButtons();
-      syncStarSectionBtn();
+      syncStarSectionBtn(); syncMemSectionBtn();
       rebuildControls();
       applyTheme(false);
       applyStatusOverrides(true);
@@ -2553,7 +2603,7 @@ body {
       stCurLbl.textContent = toFa(activeSet.size) + ' سند انتخابی';
     } else {
       var list = getSecChains();
-      stCurLbl.textContent = (curSec === 'all' ? 'همه' : (curSec === 'star' ? 'نشانه‌دارها' : 'بخش فعلی')) + ' (' + toFa(list.length) + ' سند)';
+      stCurLbl.textContent = (curSec === 'all' ? 'همه' : (curSec === 'star' ? 'نشانه‌دارها' : (curSec === 'mem' ? 'حفظ‌شده‌ها' : 'بخش فعلی'))) + ' (' + toFa(list.length) + ' سند)';
     }
   }
   document.getElementById('m167-collapse').onclick = function() { setStudyMode(true); };
@@ -2760,19 +2810,33 @@ body {
     return n;
   }
 
+  function getMemCount() {
+    var n = 0;
+    CHAINS.forEach(function(c) { if (memChains[c.id]) n++; });
+    return n;
+  }
+
   function getSecChains() {
     if (curSec === 'all') return CHAINS;
     if (curSec === 'star') return CHAINS.filter(function(c) { return !!starredChains[c.id]; });
+    if (curSec === 'mem') return CHAINS.filter(function(c) { return !!memChains[c.id]; });
     return CHAINS.filter(function(c) { return c.s === curSec; });
   }
 
   var secStarBtn = document.getElementById('m167-sec-star');
   var bStarBtn = document.getElementById('m167-bstar');
   var stStarBtn = document.getElementById('st-star');
+  var secMemBtn = document.getElementById('m167-sec-mem');
+  var bMemBtn = document.getElementById('m167-bmem');
+  var stMemBtn = document.getElementById('st-mem');
 
   function syncStarSectionBtn() {
     if (!secStarBtn) return;
     secStarBtn.textContent = '★ نشانه‌دار (' + toFa(getStarredCount()) + ')';
+  }
+  function syncMemSectionBtn() {
+    if (!secMemBtn) return;
+    secMemBtn.textContent = '✓ حفظ‌شده (' + toFa(getMemCount()) + ')';
   }
 
   function syncStarActionBtns() {
@@ -2797,8 +2861,8 @@ body {
     if (nowStarred) starredChains[cid] = true;
     else delete starredChains[cid];
     saveState();
-    syncStarSectionBtn();
-    syncStarActionBtns();
+    syncStarSectionBtn(); syncMemSectionBtn();
+    syncStarActionBtns(); syncMemActionBtns();
     rebuildControls();
     Object.keys(cBtnMap).forEach(function(id) {
       var b = cBtnMap[id];
@@ -2814,6 +2878,42 @@ body {
 
   if (bStarBtn) bStarBtn.onclick = function() { if (activeSingleId) toggleStarChain(activeSingleId); };
   if (stStarBtn) stStarBtn.onclick = function() { if (activeSingleId) toggleStarChain(activeSingleId); };
+
+  function syncMemActionBtns() {
+    var hasChain = !!(activeSingleId && BY_ID[activeSingleId]);
+    var isM = hasChain && !!memChains[activeSingleId];
+    if (bMemBtn) {
+      bMemBtn.style.display = hasChain ? 'inline-block' : 'none';
+      bMemBtn.classList.toggle('on', isM);
+      bMemBtn.textContent = isM ? '✓ حفظ‌شده' : '✓ حفظ کردم';
+    }
+    if (stMemBtn) {
+      stMemBtn.style.display = hasChain ? 'inline-block' : 'none';
+      stMemBtn.classList.toggle('on', isM);
+    }
+  }
+
+  function toggleMemChain(cid) {
+    if (!cid || !BY_ID[cid]) return;
+    var c = BY_ID[cid];
+    var nowMem = !memChains[cid];
+    if (nowMem) memChains[cid] = true;
+    else delete memChains[cid];
+    saveState();
+    syncMemSectionBtn();
+    syncMemActionBtns();
+    rebuildControls();
+    Object.keys(cBtnMap).forEach(function(id) {
+      var b = cBtnMap[id];
+      var isOn = (activeSingleId === id) || (activeSet !== null && activeSet.has(id));
+      b.classList.toggle('on', isOn);
+    });
+    updateStudyLabel();
+    showToast(nowMem ? ('✓ سند ' + c.p + ' به حفظ‌شده‌ها اضافه شد (' + toFa(getMemCount()) + ' از ۱۲۸)') : ('سند ' + c.p + ' از حفظ‌شده‌ها برداشته شد'));
+  }
+
+  if (bMemBtn) bMemBtn.onclick = function() { if (activeSingleId) toggleMemChain(activeSingleId); };
+  if (stMemBtn) stMemBtn.onclick = function() { if (activeSingleId) toggleMemChain(activeSingleId); };
 
   var allTargets = svg.querySelectorAll('.chain-edge, .chain-pill, .narr-node, .imam-node');
   var strip = document.getElementById('m167-strip');
@@ -3441,7 +3541,14 @@ body {
       showToast(compactFocus ? 'چیدمان: مستقیم (فشرده)' : 'چیدمان: شبکهٔ کامل');
     } else if (code === 'KeyH') {
       e.preventDefault();
-      if (typeof toggleHoverPaintMode === 'function') toggleHoverPaintMode();
+      if (typeof toggleRangeSelectMode === 'function') toggleRangeSelectMode();
+      return;
+    }
+    if (code === 'KeyM') {
+      if (activeSingleId && BY_ID[activeSingleId]) {
+        e.preventDefault();
+        toggleMemChain(activeSingleId);
+      }
       return;
     }
     if (code === 'KeyB') {
@@ -3788,11 +3895,11 @@ body {
 
   function rebuildControls() {
     var list = getSecChains();
-    selEl.innerHTML = '<option value="">— ' + (curSec === 'star' ? 'اسناد نشانه‌دار' : 'انتخاب سند') + ' (' + toFa(list.length) + ') —</option>';
+    selEl.innerHTML = '<option value="">— ' + (curSec === 'star' ? 'اسناد نشانه‌دار' : (curSec === 'mem' ? 'اسناد حفظ‌شده برای مرور' : 'انتخاب سند')) + ' (' + toFa(list.length) + ') —</option>';
     list.forEach(function(c) {
       var opt = document.createElement('option');
       opt.value = c.id;
-      opt.textContent = (starredChains[c.id] ? '★ ' : '') + c.sh;
+      opt.textContent = (memChains[c.id] ? '✓ ' : '') + (starredChains[c.id] ? '★ ' : '') + c.sh;
       selEl.appendChild(opt);
     });
     if (activeSingleId) selEl.value = activeSingleId;
@@ -3806,16 +3913,33 @@ body {
       strip.appendChild(emp);
       return;
     }
+    if (curSec === 'mem' && !list.length) {
+      var empM = document.createElement('div');
+      empM.className = 'm167-mem-empty';
+      empM.textContent = 'هنوز سندی را به عنوان حفظ‌شده ثبت نکرده‌اید — هر سندی را که حفظ کردید باز کنید و روی «✓ حفظ کردم» (یا کلید M) بزنید.';
+      strip.appendChild(empM);
+      return;
+    }
     list.forEach(function(c) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'm167-cbtn' + (starredChains[c.id] ? ' is-starred' : '');
+      b.className = 'm167-cbtn' + (starredChains[c.id] ? ' is-starred' : '') + (memChains[c.id] ? ' is-mem' : '');
       b.setAttribute('data-sec', c.s);
       b.setAttribute('data-cid', c.id);
-      b.textContent = (curSec === 'all' || curSec === 'star') ? c.p : c.l;
+      b.textContent = (curSec === 'all' || curSec === 'star' || curSec === 'mem') ? c.p : c.l;
       b.title = (starredChains[c.id] ? '★ ' : '') + c.sh;
       b.onclick = function(ev) {
         if (stripSkipClick) { stripSkipClick = false; ev.preventDefault(); return; }
+        if (rangeSelectMode) {
+          handleRangePick(c.id);
+          return;
+        }
+        if (ev && ev.shiftKey && lastClickedStripCid && lastClickedStripCid !== c.id) {
+          selectStripRange(lastClickedStripCid, c.id);
+          lastClickedStripCid = c.id;
+          return;
+        }
+        lastClickedStripCid = c.id;
         toggleStripChain(c.id);
       };
       strip.appendChild(b);
@@ -3830,8 +3954,8 @@ body {
       clrStarsBtn.onclick = function() {
         starredChains = {};
         saveState();
-        syncStarSectionBtn();
-        syncStarActionBtns();
+        syncStarSectionBtn(); syncMemSectionBtn();
+        syncStarActionBtns(); syncMemActionBtns();
         if (activeSingleId) clearFocus();
         rebuildControls();
         updateVisuals('', null, null);
@@ -3995,7 +4119,7 @@ body {
               renderBannerContent(lastBannerLabel);
               scrollAndPingNode(name);
               syncInfoBtn();
-    syncStarActionBtns();
+    syncStarActionBtns(); syncMemActionBtns();
             }
           };
         }
@@ -4695,14 +4819,104 @@ body {
     showToast((turnedOff ? ('سند ' + c.p + ' خاموش شد') : ('سند ' + c.p + ' روشن شد')) + ' (' + toFa(activeSet.size) + ' سند فعال)');
   }
 
-  // ===== NO-CLICK HOVER-TOGGLE & DRAG/SWIPE PAINT ON CHAIN STRIP =====
-  var hoverToggleBtn = document.getElementById('m167-hover-toggle');
-  var hoverPaintMode = false;
+  // ===== TWO-CLICK RANGE SELECTION (↔ انتخاب بازه) + SHIFT+CLICK + DRAG/SWIPE PAINT =====
+  var rangeToggleBtn = document.getElementById('m167-range-toggle');
+  var rangeSelectMode = false;
+  var rangeStartCid = null;
+  var lastClickedStripCid = null;
   var stripDragging = false;
   var stripDragTargetOn = true;
   var stripDragVisited = {};
   var stripSkipClick = false;
-  var lastHoverBtn = null;
+
+  function clearRangeStartVisual() {
+    strip.querySelectorAll('.m167-cbtn.range-start').forEach(function(el) {
+      el.classList.remove('range-start');
+    });
+  }
+
+  function syncRangeBtnUI() {
+    if (!rangeToggleBtn) return;
+    rangeToggleBtn.classList.toggle('active', rangeSelectMode);
+    if (!rangeSelectMode) {
+      rangeToggleBtn.textContent = '↔ انتخاب بازه';
+    } else if (!rangeStartCid) {
+      rangeToggleBtn.textContent = '↔ کلیک ۱: شروع بازه';
+    } else {
+      rangeToggleBtn.textContent = '↔ کلیک ۲: پایان بازه';
+    }
+    strip.classList.toggle('range-mode-on', rangeSelectMode);
+  }
+
+  function toggleRangeSelectMode() {
+    rangeSelectMode = !rangeSelectMode;
+    rangeStartCid = null;
+    clearRangeStartVisual();
+    if (rangeSelectMode && !stripVisible) {
+      stripVisible = true;
+      strip.style.display = 'flex';
+      toggleStripBtn.textContent = 'شماره‌ها ▴';
+    }
+    syncRangeBtnUI();
+    if (rangeSelectMode) {
+      showToast('انتخاب بازه فعال شد — روی شمارهٔ اول و سپس شمارهٔ آخر کلیک کنید');
+    } else {
+      showToast('حالت انتخاب بازه بسته شد');
+    }
+  }
+
+  function selectStripRange(cidA, cidB) {
+    var list = getSecChains();
+    var idxA = -1, idxB = -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === cidA) idxA = i;
+      if (list[i].id === cidB) idxB = i;
+    }
+    if (idxA === -1 || idxB === -1) return;
+    var lo = Math.min(idxA, idxB);
+    var hi = Math.max(idxA, idxB);
+    var nextSet = new Set();
+    for (var j = lo; j <= hi; j++) {
+      nextSet.add(list[j].id);
+    }
+    activeSet = nextSet;
+    activeNarrName = null;
+    lastPingedName = null;
+    if (isQuizActive()) { quizRevNames = {}; quizRevStatus = {}; }
+    if (activeSet.size === 1) {
+      var onlyC = list[lo];
+      activeSingleId = onlyC.id;
+      highlightDrawerSelection();
+      updateVisuals(onlyC.t, onlyC.cx, onlyC.cy);
+    } else {
+      activeSingleId = null;
+      highlightDrawerSelection();
+      updateVisuals(buildMultiFocusLabel(), null, null);
+    }
+    showToast('بازهٔ ' + list[lo].p + ' تا ' + list[hi].p + ' روشن شد (' + toFa(activeSet.size) + ' سند)');
+  }
+
+  function handleRangePick(cid) {
+    var c = BY_ID[cid];
+    if (!c) return;
+    if (!rangeStartCid) {
+      rangeStartCid = cid;
+      clearRangeStartVisual();
+      if (cBtnMap[cid]) cBtnMap[cid].classList.add('range-start');
+      syncRangeBtnUI();
+      showToast('شروع بازه: ' + c.p + ' — حالا روی شمارهٔ پایان بازه کلیک کنید');
+    } else {
+      var startId = rangeStartCid;
+      rangeStartCid = null;
+      rangeSelectMode = false;
+      clearRangeStartVisual();
+      syncRangeBtnUI();
+      lastClickedStripCid = cid;
+      selectStripRange(startId, cid);
+    }
+  }
+
+  if (rangeToggleBtn) rangeToggleBtn.onclick = toggleRangeSelectMode;
 
   function setStripChainState(cid, turnOn) {
     var c = BY_ID[cid];
@@ -4752,40 +4966,9 @@ body {
     }
   }
 
-  function toggleHoverPaintMode() {
-    hoverPaintMode = !hoverPaintMode;
-    if (hoverPaintMode && !stripVisible) {
-      stripVisible = true;
-      strip.style.display = 'flex';
-      toggleStripBtn.textContent = 'شماره‌ها ▴';
-    }
-    if (hoverToggleBtn) {
-      hoverToggleBtn.classList.toggle('active', hoverPaintMode);
-      hoverToggleBtn.textContent = hoverPaintMode ? '✨ بدون کلیک: روشن' : '✨ بدون کلیک';
-    }
-    strip.classList.toggle('hover-paint-on', hoverPaintMode);
-    lastHoverBtn = null;
-    showToast(hoverPaintMode ? 'حالت بدون کلیک روشن شد — موس را روی شماره‌ها حرکت دهید' : 'حالت بدون کلیک خاموش شد');
-  }
-
-  if (hoverToggleBtn) hoverToggleBtn.onclick = toggleHoverPaintMode;
-
-  // Hover-to-toggle (no click needed when hoverPaintMode is ON)
-  strip.addEventListener('mouseover', function(e) {
-    if (!hoverPaintMode || stripDragging) return;
-    var btn = e.target && e.target.closest ? e.target.closest('.m167-cbtn') : null;
-    if (!btn || btn === lastHoverBtn) return;
-    lastHoverBtn = btn;
-    var cid = btn.getAttribute('data-cid');
-    if (cid) toggleStripChain(cid);
-  });
-  strip.addEventListener('mouseleave', function() {
-    lastHoverBtn = null;
-  });
-
-  // Mouse drag-to-paint (works anytime!)
+  // Mouse drag-to-paint (works when rangeSelectMode is OFF)
   strip.addEventListener('mousedown', function(e) {
-    if (e.button !== 0 || hoverPaintMode) return;
+    if (e.button !== 0 || rangeSelectMode || e.shiftKey) return;
     var btn = e.target && e.target.closest ? e.target.closest('.m167-cbtn') : null;
     if (!btn) return;
     var cid = btn.getAttribute('data-cid');
@@ -4795,6 +4978,7 @@ body {
     stripDragVisited[cid] = true;
     stripDragTargetOn = !(activeSet !== null && activeSet.has(cid));
     stripSkipClick = true;
+    lastClickedStripCid = cid;
     strip.classList.add('is-sweeping');
     setStripChainState(cid, stripDragTargetOn);
   });
@@ -4814,11 +4998,11 @@ body {
     setTimeout(function() { stripSkipClick = false; }, 30);
   });
 
-  // Touch swipe-to-paint (mobile & tablet!)
+  // Touch swipe-to-paint (mobile & tablet, when rangeSelectMode is OFF)
   var touchSweepActive = false;
   var touchSweepMoved = false;
   strip.addEventListener('touchstart', function(e) {
-    if (!e.touches || e.touches.length !== 1) return;
+    if (rangeSelectMode || !e.touches || e.touches.length !== 1) return;
     var btn = e.target && e.target.closest ? e.target.closest('.m167-cbtn') : null;
     if (!btn) return;
     var cid = btn.getAttribute('data-cid');
@@ -5276,18 +5460,58 @@ body {
   if (instCloseFtr) instCloseFtr.onclick = closeInstModal;
   if (instModal) instModal.onclick = function(e) { if (e.target === instModal) closeInstModal(); };
 
+  // ===== APP UPDATE BUTTON (🔄) =====
+  var updateBtn = document.getElementById('m167-update-btn');
+  if (updateBtn) {
+    updateBtn.onclick = function() {
+      if (updateBtn.classList.contains('spinning')) return;
+      updateBtn.classList.add('spinning');
+      showToast('در حال بررسی و دریافت آخرین نسخهٔ فهم رجال...');
+
+      var doneReload = function() {
+        try {
+          var base = window.location.href.split('#')[0].split('?')[0];
+          window.location.replace(base + '?upd=' + Date.now());
+        } catch (e) {
+          window.location.reload(true);
+        }
+      };
+
+      var tasks = [];
+      if (window.caches && typeof window.caches.keys === 'function') {
+        tasks.push(
+          window.caches.keys().then(function(keys) {
+            return Promise.all(keys.map(function(k) { return window.caches.delete(k); }));
+          }).catch(function() {})
+        );
+      }
+      if ('serviceWorker' in navigator && typeof navigator.serviceWorker.getRegistrations === 'function') {
+        tasks.push(
+          navigator.serviceWorker.getRegistrations().then(function(regs) {
+            return Promise.all(regs.map(function(r) { return r.unregister(); }));
+          }).catch(function() {})
+        );
+      }
+      if (tasks.length) {
+        Promise.all(tasks).then(function() { setTimeout(doneReload, 350); });
+      } else {
+        setTimeout(doneReload, 350);
+      }
+    };
+  }
+
   // Register Service Worker when served over http(s) for offline PWA support
   if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function() {
-      navigator.serviceWorker.register('./sw.js').catch(function() {});
+      navigator.serviceWorker.register('./sw.js').then(function(reg) { if (reg && reg.update) reg.update(); }).catch(function() {});
     });
   }
 
   applyTheme(false);
   applyStatusOverrides(false);
   applyQuizAll();
-  syncStarSectionBtn();
-  syncStarActionBtns();
+  syncStarSectionBtn(); syncMemSectionBtn();
+  syncStarActionBtns(); syncMemActionBtns();
   syncInstallButtons();
   rebuildControls();
   updateStudyLabel();
