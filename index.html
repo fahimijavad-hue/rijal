@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="فهم رجال">
-<link rel="manifest" href="manifest.json?v=24">
+<link rel="manifest" href="manifest.json?v=25">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23047857'/%3E%3Cline x1='48' y1='32' x2='32' y2='20' stroke='%23fde047' stroke-width='3'/%3E%3Cline x1='48' y1='32' x2='32' y2='44' stroke='%23fde047' stroke-width='3'/%3E%3Cline x1='32' y1='20' x2='16' y2='15' stroke='%23d1fae5' stroke-width='2.6'/%3E%3Cline x1='32' y1='20' x2='16' y2='32' stroke='%23d1fae5' stroke-width='2.6'/%3E%3Cline x1='32' y1='44' x2='16' y2='32' stroke='%23d1fae5' stroke-width='2.6'/%3E%3Cline x1='32' y1='44' x2='16' y2='49' stroke='%23d1fae5' stroke-width='2.6'/%3E%3Ccircle cx='48' cy='32' r='6' fill='%23f59e0b' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='32' cy='20' r='5' fill='%23fef3c7' stroke='%23f59e0b' stroke-width='1.8'/%3E%3Ccircle cx='32' cy='44' r='5' fill='%23fef3c7' stroke='%23f59e0b' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='15' r='4.3' fill='%23fff'/%3E%3Ccircle cx='16' cy='32' r='4.3' fill='%23fff'/%3E%3Ccircle cx='16' cy='49' r='4.3' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>فهم رجال</title>
@@ -870,6 +870,15 @@ body {
   background: #ffffff;
   overflow: auto; -webkit-overflow-scrolling: touch; padding: 6px;
   direction: ltr; max-height: 76vh;
+  cursor: grab;
+}
+.m167-vp.is-panning {
+  cursor: grabbing !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.m167-vp.is-panning * {
+  cursor: grabbing !important;
 }
 .m167-wrap.study-mode .m167-vp { max-height: 84vh; }
 .m167-wrap:fullscreen .m167-vp, .m167-wrap:-webkit-full-screen .m167-vp { max-height: 88vh; }
@@ -2722,7 +2731,7 @@ body {
   }
 
   function applyScale(s) {
-    scale = Math.max(0.14, Math.min(2.0, s));
+    scale = Math.max(0.14, Math.min(2.5, s));
     var curSvg = (isCompactShown && focusSvg) ? focusSvg : svg;
     var cw = (isCompactShown && focusSvg) ? focusW : origW;
     var ch = (isCompactShown && focusSvg) ? focusH : origH;
@@ -2731,6 +2740,126 @@ body {
     var lbl = document.getElementById('m167-zlbl');
     if (lbl) lbl.textContent = toFa(Math.round(scale * 100)) + '٪';
   }
+
+  // Cursor-anchored zoom (Mind-Map style: keeps the point under cursor/pinch fixed!)
+  function zoomAtClientPoint(newScale, clientX, clientY) {
+    var oldScale = scale;
+    var clamped = Math.max(0.14, Math.min(2.5, newScale));
+    if (Math.abs(clamped - oldScale) < 0.001) return;
+    var rect = vp.getBoundingClientRect();
+    var vpX = clientX - rect.left;
+    var vpY = clientY - rect.top;
+    var contentX = vp.scrollLeft + vpX;
+    var contentY = vp.scrollTop + vpY;
+    var ratio = clamped / oldScale;
+    applyScale(clamped);
+    vp.scrollLeft = Math.max(0, contentX * ratio - vpX);
+    vp.scrollTop = Math.max(0, contentY * ratio - vpY);
+  }
+
+  // ===== MIND-MAP STYLE DRAG-TO-PAN, WHEEL ZOOM & PINCH-TO-ZOOM =====
+  (function initMindMapPanZoom() {
+    var panActive = false;
+    var panMoved = false;
+    var panStartX = 0, panStartY = 0;
+    var panScrollL = 0, panScrollT = 0;
+    var suppressClickUntil = 0;
+
+    // 1. Mouse Drag-to-Pan
+    vp.addEventListener('mousedown', function(e) {
+      if (e.button !== 0 && e.button !== 1) return;
+      panActive = true;
+      panMoved = false;
+      panStartX = e.clientX;
+      panStartY = e.clientY;
+      panScrollL = vp.scrollLeft;
+      panScrollT = vp.scrollTop;
+      if (e.button === 1) e.preventDefault();
+    });
+
+    window.addEventListener('mousemove', function(e) {
+      if (!panActive) return;
+      var dx = e.clientX - panStartX;
+      var dy = e.clientY - panStartY;
+      if (!panMoved && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+        panMoved = true;
+        vp.classList.add('is-panning');
+      }
+      if (panMoved) {
+        vp.scrollLeft = panScrollL - dx;
+        vp.scrollTop = panScrollT - dy;
+      }
+    });
+
+    window.addEventListener('mouseup', function() {
+      if (!panActive) return;
+      panActive = false;
+      if (panMoved) {
+        vp.classList.remove('is-panning');
+        suppressClickUntil = Date.now() + 140;
+        panMoved = false;
+      }
+    });
+
+    // Block accidental node click right after a drag pan
+    vp.addEventListener('click', function(e) {
+      if (Date.now() < suppressClickUntil) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    // 2. Mouse Wheel Zoom & Zoom-Back (cursor-anchored)
+    vp.addEventListener('wheel', function(e) {
+      e.preventDefault();
+      var delta = e.deltaY;
+      if (delta === 0) return;
+      var factor = delta < 0 ? 1.12 : (1 / 1.12);
+      if (e.ctrlKey) {
+        // Trackpad pinch on laptops sends finer wheel delta with ctrlKey
+        factor = Math.exp(-delta * 0.008);
+      }
+      zoomAtClientPoint(scale * factor, e.clientX, e.clientY);
+    }, { passive: false });
+
+    // 3. Double-Click on empty map space to Zoom-In / Zoom-Back
+    vp.addEventListener('dblclick', function(e) {
+      if (e.target && e.target.closest && e.target.closest('.narr-node, .imam-node, .chain-pill')) return;
+      e.preventDefault();
+      if (scale < 0.85) {
+        zoomAtClientPoint(1.0, e.clientX, e.clientY);
+      } else {
+        fitExactFrame();
+      }
+    });
+
+    // 4. Mobile & Tablet 2-Finger Pinch-to-Zoom
+    var pinchStartDist = 0;
+    var pinchStartScale = 1;
+    function getTouchDist(t1, t2) {
+      var dx = t2.clientX - t1.clientX;
+      var dy = t2.clientY - t1.clientY;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+    vp.addEventListener('touchstart', function(e) {
+      if (e.touches && e.touches.length === 2) {
+        pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+        pinchStartScale = scale;
+      }
+    }, { passive: true });
+    vp.addEventListener('touchmove', function(e) {
+      if (e.touches && e.touches.length === 2 && pinchStartDist > 0) {
+        e.preventDefault();
+        var curDist = getTouchDist(e.touches[0], e.touches[1]);
+        var midX = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
+        var midY = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
+        zoomAtClientPoint(pinchStartScale * (curDist / pinchStartDist), midX, midY);
+      }
+    }, { passive: false });
+    vp.addEventListener('touchend', function(e) {
+      if (!e.touches || e.touches.length < 2) pinchStartDist = 0;
+    }, { passive: true });
+  })();
 
   function fitWidth() {
     var availW = Math.max(260, vp.clientWidth - 16);
